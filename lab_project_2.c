@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <windows.h>
 #include <math.h>
-
 int main(){
     SetConsoleOutputCP(65001); //Виведення тексту країнською мовою
     SetConsoleCP(65001); //Виведення тексту країнською мовою
