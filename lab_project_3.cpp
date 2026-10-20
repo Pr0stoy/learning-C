@@ -4,18 +4,18 @@ int main(){
     SetConsoleCP(65001);
     SetConsoleOutputCP(65001);
     int rows,cols;
-    std::cout << "Введіть кількість рядків та стовпців через пробів: ";
+    std::cout << "Введіть кількість рядків та стовпців через пробіл: ";
     std::cin >> rows >> cols;
-    int** matrix = new int*[rows];
+    float** matrix = new float*[rows];
     for (int i = 0; i < rows; i++){
-        matrix[i] = new int[cols];
+        matrix[i] = new float[cols];
         for (int j = 0; j < cols; j++){
             std::cout << "Введіть число: ";
             std::cin >> matrix[i][j];
         }
     }
-    int *arr = new int[rows];
-    int max = 0, sum = 0;
+    float *arr = new float[rows];
+    float max = 0.0f, sum = 0.0f;
     for (int i = 0; i < rows; i++){
         max = matrix[i][0];
         for (int j = 1; j < cols; j++){
