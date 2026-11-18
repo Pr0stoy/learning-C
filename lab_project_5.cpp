@@ -126,7 +126,7 @@ int main(){
         int k = 0;
         for(int j = 0; student[i].surname[j] != '\0'; j++){
             char temp = student[i].surname[j];
-            if (temp == ' ' || temp == '-' || temp == '`' || temp == (char)0x92 || temp == '\'') continue;
+            if (temp == ' ' || temp == '-' || temp == '`' || temp == (char)0x92/*типографский аппостроф*/ || temp == '\'') continue;
             if (temp == 'І') temp = 'і';
             else if (temp == 'Ї') temp = 'ї';
             else if (temp == 'Є') temp = 'є';
@@ -142,7 +142,7 @@ int main(){
         int k = 0;
         for(int j = 0; student[i].name[j] != '\0'; j++){
             char temp = student[i].name[j];
-            if (temp == ' ' || temp == '-' || temp == '`' || temp == (char)0x92 || temp == '\'') continue;
+            if (temp == ' ' || temp == '-' || temp == '`' || temp == (char)0x92/*типографский аппостроф*/ || temp == '\'') continue;
             if (temp == 'І') temp = 'і';
             else if (temp == 'Ї') temp = 'ї';
             else if (temp == 'Є') temp = 'є';
