@@ -13,7 +13,7 @@ struct Student{
     float marks_avg;
 };
 int main(){
-    setlocale(LC_ALL, "Ukrainian");
+    setlocale(LC_CTYPE, "Ukrainian");
     SetConsoleCP(1251);
     SetConsoleOutputCP(1251);
     srand(time(NULL));
@@ -22,10 +22,8 @@ int main(){
     char buffer[256];
     std::cout << "як вводити масив людей?(1-самост≥йно, все ≥нше - випадково): ";
     std::cin >> choice;
-    std::cin.ignore();
     std::cout << "—к≥льки студент≥в ви хочете ввести?:  ";
     std::cin >> max_students;
-    std::cin.ignore();
     if (choice != 1 && max_students > 100) {
         std::cout << "ћаксимальна к≥льк≥сть ун≥кальних комб≥нац≥й Ч 100. ¬становлено 100.\n";
         max_students = 100;
