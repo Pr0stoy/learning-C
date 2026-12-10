@@ -204,7 +204,23 @@ void saveBin(Student student[], int max_students){
         LOG("У бінарний файл %s успішно записано %d студентів (%zu байт).\n", BIN_FILE, written, written * sizeof(Student));
         std::fclose(file);
     }
+    //show list
+    FILE* read_file = std::fopen(BIN_FILE,"rb");
+    if (!read_file){
+        std::cout << "Error occured while opening file for reading \n";
+        return;
+    }
+    std::cout << "\n--- Вміст масиву, зчитаного з бінарного файлу " << BIN_FILE << " ---\n";
+    Student temp;
+    while (std::fread(&temp, sizeof(Student), 1, read_file) == 1){
+        std::cout<< "\n" << temp.surname << " " << temp.name << " -";
+        for (int j = 0; j < temp.marks_count; j++){
+            std::cout << " " << temp.marks[j];
+        }
+    }
+    std::fclose(read_file);
 }
+
 void loadBin(Student student[],int& max_students){
     FILE* file = std::fopen(BIN_FILE,"rb");
     if(!file){
@@ -214,7 +230,22 @@ void loadBin(Student student[],int& max_students){
     int read = std::fread(student, sizeof(Student), MAX_STUDENTS, file);
     max_students = read;
     LOG("З бінарного файлу %s успішно зчитано %d студентів (%zu байт).\n", BIN_FILE, read, read * sizeof(Student));
-    std::fclose(file);  
+    std::fclose(file);
+    //show list
+    FILE* read_file = std::fopen(BIN_FILE,"rb");
+    if (!read_file){
+        std::cout << "Error occured while opening file for reading \n";
+        return;
+    }
+    std::cout << "\n--- Вміст масиву, зчитаного з бінарного файлу " << BIN_FILE << " ---\n";
+    Student temp;
+    while (std::fread(&temp, sizeof(Student), 1, read_file) == 1){
+        std::cout<< "\n" << temp.surname << " " << temp.name << " -";
+        for (int j = 0; j < temp.marks_count; j++){
+            std::cout << " " << temp.marks[j];
+        }
+    }
+    std::fclose(read_file);
 }
 void changeBin(){
     char old_surname[MAX_NAME], new_surname[MAX_NAME];
@@ -260,6 +291,18 @@ void saveText(Student student[], int max_students){
         LOG("У текстовий файл %s успішно записано %d студентів.\n", TXT_FILE, max_students);
         std::fclose(file);
     }
+    //show list
+    FILE* read_file = std::fopen(TXT_FILE,"r");
+    if (!read_file){
+        std::cout << "Error occured while opening file for reading \n";
+        return;
+    }
+    std::cout << "\n--- Вміст масиву, зчитаний із текстового файлу " << TXT_FILE << " ---\n";
+    char buffer[256];
+    while (std::fgets(buffer, sizeof(buffer), read_file) != NULL){
+        std::cout << buffer;
+    }
+    std::fclose(read_file);
 }
 void loadText(Student student[], int& max_students){
     FILE* file = std::fopen(TXT_FILE,"r");
@@ -293,6 +336,18 @@ void loadText(Student student[], int& max_students){
     }
     LOG("З текстового файлу %s успішно зчитано %d студентів.\n", TXT_FILE, max_students);
     std::fclose(file);
+    //show list
+    FILE* read_file = std::fopen(TXT_FILE,"r");
+    if (!read_file){
+        std::cout << "Error occured while opening file for reading \n";
+        return;
+    }
+    std::cout << "\n--- Вміст масиву, зчитаний із текстового файлу " << TXT_FILE << " ---\n";
+    char line[256];
+    while (std::fgets(line, sizeof(line), read_file) != NULL){
+        std::cout << line;
+    }
+    std::fclose(read_file);
 }
 void longest_name(){
     FILE* file = std::fopen(TXT_FILE,"r");
