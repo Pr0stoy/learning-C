@@ -78,7 +78,7 @@ void DrawScene(HDC hdc) {
         MoveToEx(hdc, 0, sy, NULL);
         LineTo(hdc, W, sy);
     }
-    //painting X and Y, lines near numbers
+    //painting X and Y
     HPEN axisPen = CreatePen(PS_SOLID, 2, RGB(0, 0, 0));
     SelectObject(hdc, axisPen);
     DeleteObject(gridPen);
@@ -116,7 +116,7 @@ void DrawScene(HDC hdc) {
     HPEN graphPen = CreatePen(PS_SOLID, 2, RGB(0, 80, 220));
     SelectObject(hdc, graphPen);
     DeleteObject(axisPen);
-    double dx = (xmax - xmin) / W; // small step in painting
+    double dx = (xmax - xmin) / W;
     bool prevValid = false;
     int prevSX = 0, prevSY = 0;
     for (int i = 0; i <= W; i++) {
